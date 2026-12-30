@@ -1,0 +1,44 @@
+name: 报告问题
+description: 提交可复现的功能或界面问题
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        安全和隐私问题请按仓库中的 SECURITY.md 私下报告。
+        公开反馈请用虚构标题和自制样本，并删去个人路径、登录信息和完整书籍。
+  - type: input
+    id: version
+    attributes:
+      label: readx 和 macOS 版本
+      description: 源码构建可填写提交编号。若不确定版本，可填「未知」。
+    validations:
+      required: true
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: 芯片类型
+      options:
+        - Apple 芯片
+        - Intel
+        - 不确定
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 请从打开应用开始描述。若涉及导入或同步，请附上文件格式或同步模式。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 请注明发生频率。可附已脱敏的报错信息或截图。
+    validations:
+      required: true

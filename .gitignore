@@ -1,0 +1,46 @@
+# macOS 与开发工具
+.DS_Store
+._*
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.swiftpm/
+.build/
+.module-cache/
+*.xcresult/
+*.dSYM/
+*.o
+*.swiftmodule
+*.swiftdoc
+*.swiftsourceinfo
+
+# 本地构建、打包和测试结果
+/build/
+/dist/
+/tests/build/
+/tests/output/
+*.app/
+*.dmg
+*.pkg
+/*.zip
+*.log
+
+# 个人书库、配置及临时下载
+/Text/
+/Downloads/
+/library.json
+/recents.json
+/initial-book.json
+/initial-recent.json
+*.download
+*.crdownload
+
+# 本地环境和签名文件
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.key
+*.mobileprovision
+*.provisionprofile

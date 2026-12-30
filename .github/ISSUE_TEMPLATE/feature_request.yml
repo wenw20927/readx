@@ -1,0 +1,17 @@
+name: 功能建议
+description: 描述希望改进的阅读体验
+title: "[建议] "
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: 你遇到了什么问题？
+      description: 请用虚构内容举例，避免公开书籍正文、个人路径或真实任务标题。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 你希望如何操作，看到什么结果？
+    validations:
+      required: true

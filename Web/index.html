@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>readx</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <aside id="sidebar" aria-label="侧边栏">
+    <header class="sideBarTop">
+      <button class="iconBtn" id="sideToggle" data-icon="sidebar" data-action="sidebar" title="收起侧边栏"></button>
+      <button class="iconBtn" id="back" data-icon="back" data-action="back" title="返回"></button>
+      <button class="iconBtn" id="forward" data-icon="forward" data-action="forward" title="前进"></button>
+    </header>
+    <div class="sideBrand">
+      <button class="brandMenu" data-action="home" title="readx">
+        <b class="wordmark">readx</b>
+        <span data-icon="chevronDown" data-size="14"></span>
+      </button>
+      <button class="iconBtn" data-icon="filter" data-action="filter" title="筛选"></button>
+      <button class="iconBtn" data-icon="search" data-action="search" title="搜索"></button>
+    </div>
+    <div id="sideScroll">
+      <nav class="sideLinks" aria-label="导航">
+        <button class="row" data-action="new"><span data-icon="new"></span>新聊天</button>
+        <button class="row" data-action="dot"><span data-icon="dot"></span>dot</button>
+        <button class="row" data-action="space"><span data-icon="space"></span>资料空间</button>
+        <button class="row" data-action="review"><span data-icon="review"></span>代码审查</button>
+        <button class="row" data-action="plugins"><span data-icon="plugins"></span>插件</button>
+        <button class="row" data-action="more"><span data-icon="more"></span>更多</button>
+      </nav>
+      <section class="sideSection">
+        <div class="sideHead">
+          <button id="projects" class="sectionToggle" data-action="projects" aria-controls="projectList">项目<span class="direction" data-icon="chevronRight" data-size="14"></span></button>
+          <button id="projectAdd" class="iconBtn" data-action="add" data-icon="plus" title="添加项目"></button>
+        </div>
+        <div class="sideList" id="projectList" hidden></div>
+      </section>
+      <section class="sideSection">
+        <div class="sideHead">
+          <button id="recentToggle" class="sectionToggle" data-action="recentToggle" aria-controls="recents">最近<span class="direction" data-icon="chevronRight" data-size="14"></span></button>
+        </div>
+        <div class="sideList" id="recents"></div>
+      </section>
+    </div>
+    <footer class="sideFoot">
+      <button id="profile" data-action="profile">
+        <span id="avatar">我</span><span id="avatarName">本机用户</span>
+      </button>
+      <button class="iconBtn" data-icon="status" data-size="24" data-action="status" title="状态"></button>
+      <button class="iconBtn" data-icon="settings" data-size="24" data-action="settings" title="设置"></button>
+    </footer>
+  </aside>
+  <main id="main">
+    <div id="reader" role="region" aria-label="正文">
+      <article id="article"></article>
+    </div>
+    <header id="topBar">
+      <button class="iconBtn" id="sideRestore" data-icon="sidebar" data-action="sidebar" title="展开侧边栏"></button>
+      <button id="titleButton" data-action="title"><span id="taskTitle">新聊天</span><span data-icon="chevronDown" data-size="12"></span></button>
+      <div class="topButtons">
+        <button class="iconBtn" id="share" data-icon="share" data-action="share" title="分享"></button>
+        <button class="iconBtn" id="toc" data-icon="toc" data-action="toc" title="目录"></button>
+        <button class="iconBtn" id="panelToggle" data-icon="panel" data-action="panel" title="切换右侧栏"></button>
+      </div>
+    </header>
+    <div class="newWelcome">
+      <svg viewBox="0 0 96 96" width="48" height="48" fill="none" stroke="currentColor" aria-hidden="true">
+        <path stroke-width="5.6" d="M20.5 20.5A22.1 22.1 0 0 1 58 10.8a21.8 21.8 0 0 1 27.5 27.1A21.9 21.9 0 0 1 75.4 75a21.9 21.9 0 0 1-37.3 10.1 22 22 0 0 1-27.6-26.9A21.9 21.9 0 0 1 20.5 20.5Z"/>
+        <path stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" d="m26.5 35.2 7.2 13.4-7.2 13M51 61.5h18"/>
+      </svg>
+      <h1>我们要构建什么？</h1>
+    </div>
+    <div class="newDock">
+      <div id="newSources">
+        <button data-action="choose"><span data-icon="computer"></span>此计算机</button>
+        <button data-action="space"><span data-icon="newFolder"></span>选择项目</button>
+        <button data-action="librarySite" class="libraryFind"><span data-icon="book"></span>在线找书</button>
+      </div>
+      <div id="newComposer">
+        <textarea id="newQuery" rows="2" placeholder="随心输入" aria-label="随心输入" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="newActions">
+          <button class="iconBtn" id="newPlus" data-icon="plus" data-action="choose" data-size="18" title="添加文件"></button>
+          <button id="newApprove" data-action="add">帮我批准</button>
+          <button id="newModel" data-action="model"><span data-icon="lightning" data-size="14"></span>GPT-6.3 Astra<span class="newEffort">极高</span></button>
+          <button class="iconBtn" id="newMic" data-action="newMic" data-icon="mic" title="听写"></button>
+          <button id="newSubmit" data-action="newSubmit" aria-label="提交"><span class="wave" data-icon="wave"></span><span class="send" data-icon="arrowUp"></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="composerDock">
+      <button id="down" data-icon="down" data-size="20" data-action="down" title="向下"></button>
+      <div id="composer">
+        <button id="plus" class="iconBtn" data-icon="plus" data-action="quickToc" data-size="18" title="目录" aria-controls="quickToc" aria-expanded="false" aria-haspopup="menu"></button>
+        <input id="query" type="text" placeholder="和 readx 一起工作" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="搜索">
+        <button id="model" data-action="model">6.3 Astra <span>Pro</span></button>
+        <button class="iconBtn" id="mic" data-icon="mic" data-action="mic" title="听写"></button>
+        <button id="submit" data-action="submit" aria-label="提交"><span class="wave" data-icon="wave"></span><span class="send" data-icon="arrowUp"></span></button>
+      </div>
+    </div>
+  </main>
+  <script src="icons.js"></script>
+  <script src="text.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

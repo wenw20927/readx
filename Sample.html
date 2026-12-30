@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>雨夜来信 · 本地样书</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#191c1f;color-scheme:light;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 32px;background:white}
+main{width:min(100%,544px)}
+header{position:relative;padding-right:118px}
+p,h1,h2{margin:0}
+.tag{display:flex;align-items:center;gap:6px;color:#686a6c;font-size:12px;line-height:18px;font-weight:500}
+h1{font-weight:600;font-size:30px;line-height:1.4;letter-spacing:.3px;margin:13px 0 6px}
+.quote{font-size:14px;line-height:22px;color:#67696c}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;flex:none}
+.letter{position:absolute;right:2px;bottom:0;width:105px;height:97px}
+section{border:1px solid #e7e7e8;border-radius:19px;margin:29px 0 15px;padding:0 18px}
+.row{display:flex;align-items:center;padding:17px 0;gap:13px}
+.row+.row{border-top:1px solid #eee}
+.file{width:38px;height:38px;border-radius:12px;background:#f5f5f5;display:grid;place-items:center}
+h2{font-size:15px;line-height:20px;font-weight:600}
+.meta,footer{color:#737578;font-size:12px;line-height:18px}
+.meta{margin-top:3px}
+a{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-left:auto;padding:0 16px;height:34px;border-radius:22px;border:1px solid #e1e2e2;min-width:117px;text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap;color:inherit;cursor:pointer}
+a:hover{background:#f6f6f7}
+a:focus-visible{outline:2px solid #78a8db;outline-offset:3px}
+a:active{transform:translateY(1px)}
+#epub{background:#191c1f;color:#fff;border-color:#191c1f}
+#epub:hover{background:#34373a;border-color:#34373a}
+footer{text-align:center}
+@media(max-height:450px){
+ body{padding-block:12px} h1{margin:5px 0 3px;font-size:26px} .letter{width:89px;height:82px}
+ section{margin:17px 0 10px} .row{padding:12px 0}
+}
+@media(max-width:490px){
+ body{padding-inline:15px} header{padding:0} .letter,.file{display:none} section{padding:0 12px} .row{gap:6px}
+ a{min-width:103px;padding:0 10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="tag"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.8"/><path d="M12 17v3m-4 0h8"/></svg>仅本地演示</div>
+  <h1>雨夜来信</h1>
+  <p class="quote">旧书里面，夹着一张没写日期的明信片。</p>
+  <svg aria-hidden="true" class="letter" viewBox="0 0 105 97">
+    <g stroke="#b5c2ce"><path d="m10 30-4 8m13-27-5 10m22-18-3 6m41-4-5 10m26 3-3 6m10 10-4 8M6 57l-4 8m12 8-3 6"/></g>
+    <g transform="rotate(-8 53 56)">
+      <path d="m20 46 31-23q4-3 8 0l31 23v32a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6Z" fill="#eef2f5"/>
+      <rect x="30" y="29" width="50" height="44" rx="4" fill="#fff"/>
+      <path d="M39 39h31m-31 7h22" stroke="#9aaaba"/>
+      <path d="m20 46 32 19q3 2 6 0l32-19v32a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6Z" fill="#e4ebf2"/>
+      <path d="M22 82l25-20m41 20L63 62"/>
+    </g>
+  </svg>
+</header>
+<section aria-label="选择样书格式">
+  <div class="row">
+    <div class="file"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H7a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12V3Zm0 14H7a3 3 0 0 0-3 2.5M8 7h7m-7 4h4"/></svg></div>
+    <div><h2>EPUB 电子书</h2><p class="meta">前两章节选 · 2.1 KB</p></div>
+    <a id="epub" download="雨夜来信.epub" type="application/epub+zip"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>下载 EPUB</a>
+  </div>
+  <div class="row">
+    <div class="file"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2.5 2.5 0 0 0-2.5 2.5v13A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5v-10ZM14 3v4A1.5 1.5 0 0 0 15.5 8.5h4M8.5 12.5h7m-7 4h5"/></svg></div>
+    <div><h2>PDF 文档</h2><p class="meta">完整三章 · 5.6 KB</p></div>
+    <a id="pdf" download="雨夜来信.pdf" type="application/pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>下载 PDF</a>
+  </div>
+</section>
+<footer>两份样书均已内置，无需联网或登录。</footer>
+</main>
+<script>
+'use strict';
+function attach(id,encoded){
+  const anchor=document.getElementById(id);
+  const bytes=Uint8Array.from(atob(encoded),char=>char.charCodeAt(0));
+  anchor.href=URL.createObjectURL(new Blob([bytes],{type:anchor.type}));
+}
+attach('epub','UEsDBBQAAAAAAAAAnl1vYassFAAAABQAAAAIAAAAbWltZXR5cGVhcHBsaWNhdGlvbi9lcHViK3ppcFBLAwQUAAAACAAAAJ5dxPQtbJgAAADfAAAAFgAAAE1FVEEtSU5GL2NvbnRhaW5lci54bWxVjkEOwiAURK/S/K1p0S0BegRNPMEv/VUi8AlQo7cXXVTdTTIzb0aNj+C7O+XiOGo4DHsYjbIcK7pIuWtuLBrWHCVjcUVGDFRktZITxZntGihW+YnJrQb/RKMyc12cp/KV3bJ63yesVw3H01l4N4k3oOEGTgt0gWaHfX0m0oApeWexNqRgmlJpRXvDC+3aMgijxM+C2H6YF1BLAwQUAAAACAAAAJ5ddTV6RqcBAAAIAwAAEwAAAE9QUy9saWIvY29udGVudC5vcGaVkk+O0zAUxvecwrLU1chx4mbSNkoyGiQ4QdmwM/Fza03ieGJn2pmrAAskkLgFlxmQuAW2W7VQsQApkuP35/c+f3Z1s+879ACjVYOucZakGIFuB6H0psZv1q/JEt80L1BleHvHN4B8ubY13jpnSkp3u12ihJHJMG4oS9MFHYzEZ9488Cat7icgSoB2SioYa6wEDtAeHBfc8QO1FO0JbKaxi1DRUuig962WZklGcVOJtnTKddD8fP/1++cPPz5+ef72qaKncCjouN5MXm/ztI2Z0z4kz0qQEgcx06jLaVKilDxf5YvrgrAsZyTPZEFWy+WcFO07xoAV+fWCReIZ0sRzIDMOBkb3WGPROhh7W/beRl/g8SxlBckYmafrNC3j97aioa05LMGF6AjXSoJ1/h9VykEfFWr+gNF2BFnjJKF+l+y3ru8w6kEoTtyjgRpzYzrVcueNpzF9tQ8lR1kK7IFD/0Tb38Br2DvK/519gZKXqKcZS2evVrPVy9nt8v+w3pWzE5U1SvurC5P8AD8sjomudD7D/YvSg++7rJB/idkQo0ciPT7r5hdQSwMEFAAAAAgAAACeXd6foSAgAQAAlQEAAA0AAABPUFMvbmF2LnhodG1sbY9BS8MwGIbv+xUh0OOadh5cS5qhokdP8wdka7YGalPauHY76d2rpylMmCA4dhIUQQR/y2rxX5g0CBW8hI98z5P3DR6U5zGYsSznIgmgazsQsGQsQp5MA3g2POn24YB0cCQVptAkD2AkZeojVBSFXezZIpsi1/M8VGoGGshn6cXoD8nDdNKwPcfZRyLNIYipzlhE3aPTRvPbFzqT0ZBgyWXMyPfysVrfft097D7uwecLqJfb6v0GI7PFqGE7eCTCOcEJnQFdwJfzlAVQijEEPDQDwZFLfm01YhErL+YEUxBlbBLAISslWlg9xzr2LO/QOujb5muk3mx2r5f10wqYOhhRFa3cfx6gbentWkv16qpaP7ckpLIxUm3VaZoj7ZAfUEsDBBQAAAgIAAAAnl10Fw9KNAEAAFoBAAAUAAAAT1BTL1RleHQveiDpm6gueGh0bWyzsa/IzVEoSy0qzszPs1Uy1DNQUkjNS85PycxLt1UKDXHTtVCyt7NRdPF3DokMcFXIKMnNseNSsAHRCkCtecW2ShklJQVW+vrl5eV65cZ6+UXp+oaWlpb6FSA1SnY2GamJKXY2JZklOal2L2eveLpkjo0+hGejD5YDGpeUn1JpZ1OcmlwCdAZQi6Hd8zVrnuxoeL56gQJMD1AQqLIAZMaLCXufzlnxcu6k5/M3v9i+/smOrscNTS8WTn+xfNLzWS3PG9c/2bXuya6293t6ni3d82RH97M5nU927XqxdzcQPZu66eX0FUD1NvoFQANBEGjos+nLn+xc9rK95+XcRUBtT5fsfD63AeiAp3sWPNu08GnbzGfTlz6bMx9o+rMZfU/2L3ze2Q41wkYf7mx9iDf0wYEEAFBLAwQUAAAACAAAAJ5dybE4KhEBAAA7AQAAEAAAAE9QUy9UZXh0L2EueGh0bWw1j8FOwkAURfd+RTN7O6Ibax7Dzi/QDwDblCbYNu3E4g5BjRJcCCtNqo3ASqIGNAKp/ozTmXblLziluLzvnnvfe1BpHjeUE8PzLccuo5K6hRTDPnJ0yzbL6PBgf3MXVQjUqaQkaftlVKfU3cM4CAI12FEdz8QlTdNwM2eQRI2qToBatGEQEZ0lo3fAhQK88jYUqDn6qSS3Cfhu1SZiMmHLnniOAK+08p/LCXfdIu7PwaeeY5tE3H2l19Os/8jHsYwUQxZHPByzeScZvkkrGdz8tNqA3XyfS9KXOZ/OeP9WhK2sPeTdbjoIZYlsZfHDb9yDmodJ8rqQPv/4zMIn3pmx5WXyfcUWF+smwMXhOH+V/AFQSwECFAMUAAAAAAAAAJ5db2GrLBQAAAAUAAAACAAAAAAAAAAAAAAAgAEAAAAAbWltZXR5cGVQSwECFAMUAAAACAAAAJ5dxPQtbJgAAADfAAAAFgAAAAAAAAAAAAAAgAE6AAAATUVUQS1JTkYvY29udGFpbmVyLnhtbFBLAQIUAxQAAAAIAAAAnl11NXpGpwEAAAgDAAATAAAAAAAAAAAAAACAAQYBAABPUFMvbGliL2NvbnRlbnQub3BmUEsBAhQDFAAAAAgAAACeXd6foSAgAQAAlQEAAA0AAAAAAAAAAAAAAIAB3gIAAE9QUy9uYXYueGh0bWxQSwECFAMUAAAICAAAAJ5ddBcPSjQBAABaAQAAFAAAAAAAAAAAAAAAgAEpBAAAT1BTL1RleHQveiDpm6gueGh0bWxQSwECFAMUAAAACAAAAJ5dybE4KhEBAAA7AQAAEAAAAAAAAAAAAAAAgAGPBQAAT1BTL1RleHQvYS54aHRtbFBLBQYAAAAABgAGAHYBAADOBgAAAAA=');
+attach('pdf','JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvU1RTb25nLUxpZ2h0IC9EZXNjZW5kYW50Rm9udHMgWyA8PAovQmFzZUZvbnQgL1NUU29uZy1MaWdodCAvQ0lEU3lzdGVtSW5mbyA8PAovT3JkZXJpbmcgKEdCMSkgL1JlZ2lzdHJ5IChBZG9iZSkgL1N1cHBsZW1lbnQgMAo+PiAvRFcgMTAwMCAvRm9udERlc2NyaXB0b3IgPDwKL0FzY2VudCA3NTIgL0NhcEhlaWdodCA3MzcgL0Rlc2NlbnQgLTI3MSAvRmxhZ3MgNiAvRm9udEJCb3ggWyAtMjUgLTI1NCAxMDAwIDg4MCBdIC9Gb250TmFtZSAvU1RTb25nU3RkLUxpZ2h0IAogIC9JdGFsaWNBbmdsZSAwIC9MZWFkaW5nIDE0OCAvTWF4V2lkdGggMTAwMCAvTWlzc2luZ1dpZHRoIDUwMCAvU3RlbUggOTEgL1N0ZW1WIDU4IAogIC9UeXBlIC9Gb250RGVzY3JpcHRvciAvWEhlaWdodCA1NTMKPj4gL1N1YnR5cGUgL0NJREZvbnRUeXBlMCAvVHlwZSAvRm9udCAKICAvVyBbIDEgWyAyMDcgMjcwIDM0MiA0NjcgNDYyIDc5NyA3MTAgMjM5IDM3NCBdIDEwIFsgMzc0IDQyMyA2MDUgMjM4IDM3NSAyMzggMzM0IDQ2MiBdIDE4IDI2IDQ2MiAyNyAyOCAyMzggCiAgMjkgMzEgNjA1IDMyIFsgMzQ0IDc0OCA2ODQgNTYwIDY5NSA3MzkgNTYzIDUxMSA3MjkgNzkzIAogIDMxOCAzMTIgNjY2IDUyNiA4OTYgNzU4IDc3MiA1NDQgNzcyIDYyOCAKICA0NjUgNjA3IDc1MyA3MTEgOTcyIDY0NyA2MjAgNjA3IDM3NCAzMzMgCiAgMzc0IDYwNiA1MDAgMjM5IDQxNyA1MDMgNDI3IDUyOSA0MTUgMjY0IAogIDQ0NCA1MTggMjQxIDIzMCA0OTUgMjI4IDc5MyA1MjcgNTI0IF0gODEgWyA1MjQgNTA0IDMzOCAzMzYgMjc3IDUxNyA0NTAgNjUyIDQ2NiA0NTIgCiAgNDA3IDM3MCAyNTggMzcwIDYwNSBdIF0KPj4gXSAvRW5jb2RpbmcgL1VuaUdCLVVDUzItSCAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUwIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9Db250ZW50cyAxMyAwIFIgL01lZGlhQm94IFsgMCAwIDUwMCA0NDAgXSAvUGFyZW50IDEyIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago0IDAgb2JqCjw8Ci9Db250ZW50cyAxNCAwIFIgL01lZGlhQm94IFsgMCAwIDUwMCA0NDAgXSAvUGFyZW50IDEyIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9Db250ZW50cyAxNSAwIFIgL01lZGlhQm94IFsgMCAwIDUwMCA0NDAgXSAvUGFyZW50IDEyIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9PdXRsaW5lcyA4IDAgUiAvUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDEyIDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNyAwIG9iago8PAovQXV0aG9yIChjb2RlWCBjb250cmlidXRvcnMpIC9DcmVhdGlvbkRhdGUgKEQ6MjAwMDAxMDEwMDAwMDArMDAnMDAnKSAvQ3JlYXRvciAoY29kZVgpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDAwMDEwMTAwMDAwMCswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcMzc2XDM3N05cMDExelwzNDB3XDM1NXtcMzA3XFxcMDE3XDIxM1wzNjQpIC9UaXRsZSAoXDM3NlwzNzdcMjI2XDM1MFlcMDM0Z2VPXDM0MSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9Db3VudCAzIC9GaXJzdCA5IDAgUiAvTGFzdCAxMSAwIFIgL1R5cGUgL091dGxpbmVzCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9EZXN0IFsgMyAwIFIgL0ZpdCBdIC9OZXh0IDEwIDAgUiAvUGFyZW50IDggMCBSIC9UaXRsZSAoXDM3NlwzNzd7LE5cMDAwelwzNDBcMDAwIFwyMjZcMzUwWVwwMzQpCj4+CmVuZG9iagoxMCAwIG9iago8PAovRGVzdCBbIDQgMCBSIC9GaXQgXSAvTmV4dCAxMSAwIFIgL1BhcmVudCA4IDAgUiAvUHJldiA5IDAgUiAvVGl0bGUgKFwzNzZcMzc3eyxOXDIxNHpcMzQwXDAwMCB4XDAwMVk0KQo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0Rlc3QgWyA1IDAgUiAvRml0IF0gL1BhcmVudCA4IDAgUiAvUHJldiAxMCAwIFIgL1RpdGxlIChcMzc2XDM3N3ssTlwwMTF6XDM0MFwwMDAgVlwzMzZPXDM0MSkKPj4KZW5kb2JqCjEyIDAgb2JqCjw8Ci9Db3VudCAzIC9LaWRzIFsgMyAwIFIgNCAwIFIgNSAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjEzIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDg3NAo+PgpzdHJlYW0KR2FzYlhELDFnMiZCRV0mO2xvSCdPRTUmSCswSTdCQlZMSW0oMjVGOSlISXVHW1FdNSdDOF9gXkJEOTBpKlxHR0pkcSFnN1trbVgxcTlLSGVNXV8zW2wsJmg+USRNbmMlJ2NjWUwwV1wyWztYbyRYaHFNPi5yQTRIQ0tpXCNqK1oxMVZRSlJIYlNFbEA9Ql0rKVFIbCRXO1NxSjUsOkJzPEcuUGUhcWBCWUBxOCI/PU9Nb21eWkpyO2VwIW0kZidxb185Jmt1NG1sY1RxQEQrQVFybGEyT19rLG4oai1bOV1AUy5HSTxEWWdKZVIhX19OVSk8QUE+ZFJvWz8xYkc6JCFrXDhvUXFzcEM9OiZPXWM8akcqZGRLKDVuW1lkOT5vQTpvPGZEc0coPjowME9KSU5YMzVCaSswXGpsTSVOODZRVHMuaVZIPSpHQFEnLSdccjo5QFQ6SzBZXCFFQmRcMkg4J3AwW0sjKTtyTFxRSXBPazd0bEYoN3NnZ2VhQEdha0QlX2Akclk+REpwbi48Ui5MSFhqXD9fPV8tL0tuWFxnMV9xWi1XIylmUV9uOy86b0cvMmtpKGdHVDpqYkM1Q1tQNDxlLE1PUTM5XzJmLWg3WnQpbz9KL29mOTpjQGY2Um1dXThpKlxPWyptSGE4ZSZCVGswVVEqcCNIK1RAMzp1UENHOVpeX05bcWNeIlZaYitNbSllPmlIITp0OSpvYCY0TWE9ZFotKFlJM1U6QGxTOTlTPy9VVzNbWV9GJVMqLEFtUThWTjw5QVUxX1tMMDNLbDdAZ1NIMmUsXTZidWUrbCFeUis0PVdyIzI1Y3JCVFM3RSQzYnM2PUlaZHMkSW0sK0Q6LlhdKD1sTTBXPTZkQkBobmNZP0M5dEk8K2cyOl9ARks4OTozdSlwRCU6MGo7VSlhLzcjV0FZUk8pZilRSUhic1M6JlxoITlJYjNBKHQ4S2ozUjwsRiRYKjgtcWJRUCoxIlk0OmsvNE04KmM6JmAjaVQobHAyZVdePTM0QlM7bkNcayFVQWgnMFB0VTtOY3VqcDNiZUgrayQ6Ul5LbXBpdSVHYktCPWFDcGNPR0tUJlZKdCNwKDhLT2ROYkdOJSkvRClacyNYWkJgPCwoZj0kcS91a1o2OG9lZnBPNT9oT0ddTXV+PmVuZHN0cmVhbQplbmRvYmoKMTQgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggODAwCj4+CnN0cmVhbQpHYXNJZUQsMWcyJkg6Tm4wbihYayomRnA+R0pPZilKblVsSWtzXUYiZyc0QkI2VjQ1QCczJ0ZtWmRUdSZhTCxgIkcnZ1xTY2gjQiklS1hfNWU6KnFnXUlbTFMnYGclUiw5V0lZLixWbUpmdWdQP2QxaFwpL1dfLGNxODNXaUVOQWZTUDZZJUsoRVcuPSg7WypWUD1yajksOkQ2XFQ2O0VCXW5zYTw2cSRlclE/bV1eYXJhR3Quc1BxQFIvZ0EyZCxoZz5LZEAlSFxEUEYxPDM6NDFuLiRkUVNfKVs4RkJdVjszTm5zMEpzWSRCSjo8b247NDRTRFspcWMtWUZLRydpZy1mbHJaaUVOVUJyKGZmbDxgbmIwRzRabVVuQiVTTmhzaT5UPzNpWDxvXVhAPnA8Ti1GcGM3bylVaCojNFAnNVhzQzxkcU8/Sj8tKXVyQF9ZNjgiMEtyKHRrKiZXWnFMJzRqXGIxMXUpMSE4dWIkdShBWmNNIU5QRThhLChHIT4oM0w1X3JMZFlhQztHZ1UmLDUhUUFJRydHIlVlOUAlTFZoNSpvJEBvYyhIWnNfQk5gcVBDRVInQWA+cVM+XHJvTDwmay5GME5wVWheJjByKDE7QWdaMWFvRV5dODc/RCRsWVknLmg7OkpNQ11iK006aD90PVEpLUhHLjZfTlhYYWEmY1tlajUoZ3RlYyQzMG9lK3JMblJgY1ZdKTM8bVJmRkg6akVrYGUpSG4xWVYpIWNcNiwrXiknYnMtQ3JTJD0xKk1sSSIyIT0iLURQNCtPVG0qX2skMVFlOGBCKiNmVmwxUEc1bF4vTi4xQFZyZTgnO0FQOiVIWl0sQzlrcGVQRVdbPlolRCJYVTk6L0UzLy9gL1orS0xpRUNLQFYqOHBmSFEoVCljRVs4MUFvLl1tSVM+L2Q8J21KOT89KSZDamlZU01TWFtzPF1EOUxfKikkRy50Kj5UVVZbRiU8M25VaGAoVSJPM2BjMkBzRGIkQkhxWFhsZ2hZQVNKbFBfWG1mVk5HWmFJMiJMVHE+PDpKNUZeLkNmZWl0KTVFNyt+PmVuZHN0cmVhbQplbmRvYmoKMTUgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNzQ2Cj4+CnN0cmVhbQpHYXNJZTkyRjstJkFKJENiYjU4dC5QbS02ZltpYEwkU2ojMTpjRFU0NjpuMUQ+MCpCQyZIKTdJOidoNEAnMU1WQFpiLCspKl9WJVssQz8nLiEnW2NvWzdybXBtMChMcSViYjRgZkc1ZGEnaFNvXVxKYz5YZWQ0LlZWb0BYYFB0cyohaVVNVSM6UU9HWkpRLkxkSFkpQltoPjhOQmQ7OU1PI25jLE1NMWUkX2RPKT1jVGNGdSJqYittRz1baHNfVi44bWBPYlBxZCk8JjElQUwsKzAlJUlrJUZURF85OFBEPThDbl9iZyRuYyFrZUxmcTVwWlwiLzhiXVFeKWk1Rkc0NmIyVWpAY3FzOFJnMnMscGwyJ25LTXQ3JzpqLSxOVnVGODBkWVdmMDdTSy8qb2E6ZzZzXEBrO1lKQmRMMHIkO2ZIWzAnOyYjcVhndGMyXSpdIUNUYXVDJlk4aEJqcktoUCImSjdROzpFTiRHY2gobjI0JFhqTShsVSRQPExzbyZGLlgqU1BBaFo4TGBlQWdSWUJsO0pKVnFtKDY9LHJQbGEtQ3JvbEg6SENJQy8+UmhUcDRBdUU4ZyRval48bnNcX1lsYCokUiImNXAnKUE3cV40LmAlJ0Y1Im84XTZjbzZBPy9sOU1RUVlFIz4tOSxiSGwoMnAjbD4tZkBuY0FtajRpJ3E/cS1YMkc3KUcqI1VzMklTVGczMCRuOVsmV3U3Y11VQT8oaigiKGBmWEdpQGlSbm44KUAmciFuQlZIdDpgIXQmIUhaVyNDQmloImQzaUdnWjU+Lz8vUmYnKGgtP3BiJHBTcDthNl4wdXB0SytqbS1VLzA8bUsxVWtyMS0qNzJxPCgxMi88b2hjWjZyVT8sMlxTL0QiYWtjNG9EKyonL003R1xZMTg+YnNTVylCP3IzIT8oUTNoVGVgL29dPio/K0dJM2pSTjhaJiVicy9lXSNdPkJQJEwhREQjKCNLJlNIWSU5Pyt+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDE2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMDkyIDAwMDAwIG4gCjAwMDAwMDEwMjUgMDAwMDAgbiAKMDAwMDAwMTIyMCAwMDAwMCBuIAowMDAwMDAxNDE1IDAwMDAwIG4gCjAwMDAwMDE2MTAgMDAwMDAgbiAKMDAwMDAwMTY5NSAwMDAwMCBuIAowMDAwMDAyMDEyIDAwMDAwIG4gCjAwMDAwMDIwODQgMDAwMDAgbiAKMDAwMDAwMjIwMSAwMDAwMCBuIAowMDAwMDAyMzI1IDAwMDAwIG4gCjAwMDAwMDI0NDAgMDAwMDAgbiAKMDAwMDAwMjUxMiAwMDAwMCBuIAowMDAwMDAzNDc3IDAwMDAwIG4gCjAwMDAwMDQzNjggMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8NzIwNmE4YzZmYjYwODUxZTAxZTgwM2YyYjAwNGQ0MGM+PDcyMDZhOGM2ZmI2MDg1MWUwMWU4MDNmMmIwMDRkNDBjPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA3IDAgUgovUm9vdCA2IDAgUgovU2l6ZSAxNgo+PgpzdGFydHhyZWYKNTIwNQolJUVPRgo=');
+</script>
+</body>
+</html>
