@@ -228,11 +228,12 @@ function safeTitle(s){
     return typeof s==='string'&&s.length<=55&&!/密码|密碼|口令|秘钥|密钥|验证码|驗證碼|身份[證证]|银行卡|助记词|私钥|password|passphrase|passwd|secret|auth[_ -]?token|access[_ -]?token|api[_ -]?key|bearer\s|sk-[a-zA-Z0-9_-]{10,}|https?:\/\/\S+[?&]/i.test(s)
 }
 const sources={desktop:'ChatGPT 桌面端',safari:'Safari',chrome:'Chrome'};
-let hiddenTasks=new Set(),displayTask='',expiry=0;
+let hiddenTasks=new Set(),displayTask='',expiry=0,recentMarkup='',refreshTimer=0;
 function taskTitle(){return displayTask||S.task||defaultTask}
 function forgetRecent(){
     clearTimeout(expiry);
-    recent={live:[]};hiddenTasks.clear();displayTask='';chosenTask=null;
+    recent=refreshTimer&&recent.permission===false?{permission:false,live:[]}:{live:[]};
+    hiddenTasks.clear();displayTask='';chosenTask=null;
     if(pop.querySelector('[data-action="taskOpen"]')){pop.hidden=true;pop.replaceChildren()}
     renderRecent();syncStatus()
 }
@@ -248,20 +249,41 @@ function renderRecent(){
     $('taskTitle').textContent=S.blank?'新聊天':taskTitle();
     const fallback=!S.sync?'连接我的 ChatGPT':recent.permission===false?'授权同步任务':recent.status?'查看连接状态':'正在连接…';
     const html=recentRows.map((r,i)=>row(r.title,'task',i,r.title===taskTitle()&&!S.blank)).join('')||button('settings',fallback,'status','row');
-    if($('recents').innerHTML!==html)$('recents').innerHTML=html;
+    // WebKit normalizes SVG and whitespace in innerHTML. Comparing the serialized
+    // DOM would replace the focused button on every poll, even for the same list.
+    if(recentMarkup!==html){$('recents').innerHTML=html;recentMarkup=html}
     if(dialogType==='shelf'&&$('globalSearch'))$('globalSearch').dispatchEvent(new Event('input'))
 }
 function syncStatus(){
     if(!$('recentStatus'))return;
-    const name=sources[S.mode];
-    $('sourceHint').textContent='需要 macOS 辅助功能权限。'+(S.mode==='desktop'?'请在 ChatGPT 当前窗口展开「最近」。':'请在 '+name+' 当前标签页打开 chatgpt.com 并展开侧栏。')+'只同步可见标题，不保存标题或登录信息。';
-    $('recentStatus').textContent=!S.sync?'未连接。开启后每次启动自动刷新。':
-        recent.permission===false?'等待授权。请在系统设置中允许 readx。':
+    const name=sources[S.mode],blocked=S.sync&&recent.permission===false;
+    const setText=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text};
+    setText('sourceHint','需要 macOS 辅助功能权限。'+(S.mode==='desktop'?'请在 ChatGPT 当前窗口展开「最近」。':'请在 '+name+' 当前标签页打开 chatgpt.com 并展开侧栏。')+'只同步可见标题，不保存标题或登录信息。');
+    setText('recentStatus',!S.sync?'请先开启同步。开启后每次启动自动刷新。':
+        refreshTimer?'正在检查权限和当前侧栏…':
+        recent.timedOut?recent.status:
+        blocked?'尚未授权。请在「辅助功能」中允许 readx。':
         recent.live.length?'已连接 '+name+' · '+recent.live.length+' 个标题 · '+new Date(recent.at).toLocaleTimeString('zh-CN',{hour12:false}):
-        recent.status||'正在读取当前侧栏…';
-    $('accessSettings').hidden=!(S.sync&&recent.permission===false);
-    $('refreshTasks').disabled=!S.sync;
-    $('launchClient').textContent=S.mode==='desktop'?'打开 ChatGPT':'在 '+name+' 中打开'
+        recent.status||'正在读取当前侧栏…');
+    $('accessSettings').hidden=$('permissionHelp').hidden=!blocked;
+    $('refreshTasks').disabled=!S.sync||!!refreshTimer;
+    setText('refreshTasks',refreshTimer?'检查中…':blocked?'重新检测':'刷新');
+    setText('launchClient',S.mode==='desktop'?'打开 ChatGPT':'在 '+name+' 中打开')
+}
+function cancelRefresh(){
+    clearTimeout(refreshTimer);refreshTimer=0
+}
+function refreshTasks(){
+    if(!S.sync){settings();return}
+    if(refreshTimer)return;
+    refreshTimer=setTimeout(()=>{
+        // Drop any old titles but keep the settings link if the last check was denied.
+        forgetRecent();refreshTimer=0;
+        const status='本次检查超时，请重试。';
+        recent.status=status;recent.timedOut=true;renderRecent();syncStatus();toast(status)
+    },8000);
+    syncStatus();
+    bridge('refresh')
 }
 function updateRecent(p){
     if(!S.sync){forgetRecent();return}
@@ -273,9 +295,15 @@ function updateRecent(p){
     recent={mode:p.mode,permission:p.permission===true,status:p.status||'请展开侧栏的「最近」。',live,at:Date.now()};
     clearTimeout(expiry);
     if(live.length)expiry=setTimeout(forgetRecent,10000);
+    if(refreshTimer){
+        cancelRefresh();
+        toast(!recent.permission?'已重新检测，当前 readx 仍未获得辅助功能权限。':
+            live.length?'已同步 '+live.length+' 个最近任务。':recent.status,3200)
+    }
     renderRecent();syncStatus()
 }
 function changeSource(){
+    cancelRefresh();
     S.sync=$('syncCheck').checked;S.mode=$('connectMode').value;
     forgetRecent();bridge('sync',{mode:S.mode,on:S.sync});saveNow()
 }
@@ -499,6 +527,7 @@ function settings(){
   </label>
   <p id="sourceHint">需在 macOS「辅助功能」中授权。请展开 ChatGPT 侧栏，仅读取当前可见的任务标题。</p>
   <p id="recentStatus" role="status" aria-live="polite"></p>
+  <p id="permissionHelp" hidden>开关已经打开？在系统列表中选中旧的 readx，点「−」移除。<button type="button" data-action="revealApp">定位当前应用</button>，将选中的 readx 拖回权限列表并打开开关。返回后会自动检测。</p>
   <div class="connectActions">
     <button type="button" class="soft" data-action="accessSettings" id="accessSettings" hidden>打开辅助功能设置</button>
     <button type="button" class="soft" data-action="launchClient" id="launchClient">打开 ChatGPT</button>
@@ -574,8 +603,8 @@ function act(a,el){
     case 'find':closeAll();if(S.blank)switchCover();query.focus();query.select();break;
     case 'newSubmit':submitDocument();break;
     case 'newMic':newQuery.focus();bridge('dictate');break;
-    case 'accessSettings':case 'launchClient':bridge(a);break;
-    case 'refreshTasks':case 'refresh':if(S.sync){forgetRecent();bridge('refresh')}else settings();break;
+    case 'accessSettings':case 'revealApp':case 'launchClient':bridge(a);break;
+    case 'refreshTasks':case 'refresh':refreshTasks();break;
     case 'new':newChat();break;
     case 'cover':switchCover();break;
     case 'space':shelfModal(false);break;
@@ -735,6 +764,7 @@ window.addEventListener('resize',()=>{
 window.receive=function(kind,payload){
     switch(kind){
     case 'init':{
+        cancelRefresh();
         const saved=payload.saved||{};
         for(const key of ['books','current','positions','font','bookmarks','right','noSide','blank','profile'])if(saved[key]!=null)S[key]=saved[key];
         S.task=defaultTask;S.mode=Object.hasOwn(sources,saved.mode)?saved.mode:'desktop';S.sync=saved.sync===true;

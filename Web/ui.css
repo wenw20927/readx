@@ -94,10 +94,15 @@ body.blank #matchScroll{max-height:calc(50vh - 164px)}
 #sourceHint{color:#6b6d71}
 #recentStatus{padding-top:9px;border-top:1px solid #0001;color:#393b3e}
 #recentStatus:empty{display:none}
+#permissionHelp{color:#56595d;margin-top:5px}
+#permissionHelp button{color:#18191b;font-size:inherit;display:inline;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#permissionHelp button:focus-visible{outline:2px solid #97bbec;border-radius:3px}
 .connectActions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:11px}
 .connectActions .soft{height:28px;padding:0 11px;background:#fff;font-weight:500;font-size:12px}
 .connectActions .soft:hover{background:#f2f2f3}
 .connectActions .soft:active{background:#eaeaec}
+.connectActions #accessSettings{background:#242629;border-color:#242629;color:white}
+.connectActions #accessSettings:hover{background:#393b3e}
 .connectActions #refreshTasks{margin-left:auto}
 #dialog:has(.connectBox){scrollbar-width:thin}
 @media(max-height:560px){

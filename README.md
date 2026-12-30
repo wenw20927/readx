@@ -4,7 +4,7 @@
 
 <p align="center">在对话界面里读书、搜章节、做书签，阅读进度保存在 Mac 上。</p>
 <p align="center"><b>macOS 14+</b>　·　Apple 芯片 / Intel　·　Swift + WebKit　·　<a href="LICENSE">MIT</a></p>
-<p align="center"><a href="https://github.com/wenw20927/readx/releases/download/v1.4.0/readx-v1.4.0-macOS-universal.zip"><b>下载 macOS 版</b></a>　·　<a href="https://github.com/wenw20927/readx/releases/tag/v1.4.0">发布说明</a>　·　<a href="#连接自己的-chatgpt">连接 ChatGPT</a></p>
+<p align="center"><a href="https://github.com/wenw20927/readx/releases/download/v1.4.1/readx-v1.4.1-macOS-universal.zip"><b>下载 macOS 版</b></a>　·　<a href="https://github.com/wenw20927/readx/releases/tag/v1.4.1">发布说明</a>　·　<a href="#连接自己的-chatgpt">连接 ChatGPT</a></p>
 
 ![阅读样书并打开章节目录](docs/reader-pdf.png)
 
@@ -14,7 +14,7 @@ readx 是一款独立的 macOS 阅读器。把 PDF、EPUB 或 Word 文档拖进�
 
 ## 安装
 
-[下载 readx v1.4.0 通用安装包](https://github.com/wenw20927/readx/releases/download/v1.4.0/readx-v1.4.0-macOS-universal.zip)，解压后把 `readx.app` 放进「应用程序」。也可以查看[发布说明和校验值](https://github.com/wenw20927/readx/releases/tag/v1.4.0)，或[从源码构建](#从源码构建)。
+[下载 readx v1.4.1 通用安装包](https://github.com/wenw20927/readx/releases/download/v1.4.1/readx-v1.4.1-macOS-universal.zip)，解压后把 `readx.app` 放进「应用程序」。也可以查看[发布说明和校验值](https://github.com/wenw20927/readx/releases/tag/v1.4.1)，或[从源码构建](#从源码构建)。
 
 当前二进制包采用本地临时签名，未获 Apple 公证。macOS 可能阻止从网络下载的应用首次启动。请先核对来源和校验值，或检查源码后在本机编译。参阅 [Apple 的应用安全说明](https://support.apple.com/zh-cn/102445)。
 
@@ -49,13 +49,13 @@ readx 是一款独立的 macOS 阅读器。把 PDF、EPUB 或 Word 文档拖进�
 3. macOS 提示时，在「系统设置 → 隐私与安全性 → 辅助功能」允许 readx。该权限范围较广，请只授予可信应用。详情见 [Apple 辅助功能权限指南](https://support.apple.com/guide/mac-help/allow-accessibility-apps-to-access-your-mac-mh43185/mac)。
 4. 切回 readx 查看「最近」，或在设置里点「刷新」。同步开启后会在启动和切回时刷新，运行中约每 4 秒检查一次。桌面模式启动时可能在后台打开 ChatGPT。
 
-<img src="docs/connect.png" alt="选择桌面或网页来源并开启同步" width="760">
+<img src="docs/connect.png" alt="开启同步后，在辅助功能权限未生效时定位当前应用并重新检测" width="760">
 
 **只同步当前窗口侧栏可见的标题。** 它依赖 macOS 提供的可访问界面信息。网页模式只接受能验证为 `https://chatgpt.com` 的活动网页和识别到的对话链接。新旧客户端、语言和侧栏布局会影响可用性。点击标题会切回对应应用，不能保证直接定位到该会话。
 
 - 浏览器显示空列表时，先把 ChatGPT 设为该浏览器当前窗口的活动标签，展开侧栏，再点「刷新」。仍然为空可尝试桌面端。
 - 登录另一个账号时，建议先关闭同步，完成切换再开启。切换来源、失去权限或读不到当前列表时，旧标题从界面移除。自动检测有短暂延迟，应用不会验证用户的账号身份。
-- macOS 可能要求为重新编译、移动或升级后的应用重新授权。若开关已开但仍提示等待授权，请核对授权条目指向当前安装的 readx。
+- 如果开关已开，readx 仍提示未授权，请点「定位当前应用」。在「系统设置 → 隐私与安全性 → 辅助功能」中选中原来的 readx，点「−」移除，再把访达选中的那份 readx 拖进列表并打开开关。切回 readx 会自动检查，也可点「重新检测」。若仍未生效，按 ⌘Q 完全退出后重开这份 readx。
 - 共用电脑时请使用不同的 macOS 用户。切换 ChatGPT 账号只会改变任务来源，同一个系统用户下的本地书架和阅读进度仍然共享。
 
 ## 从旧版升级

@@ -364,9 +364,18 @@ final class Controller:NSObject,NSApplicationDelegate,NSWindowDelegate,WKScriptM
             case "refresh":update(force:true)
             case "accessSettings":
                 #if !CHECK
-                if sidebarOn && !AXIsProcessTrusted() {
-                    NSWorkspace.shared.open(URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)
+                guard sidebarOn else {return}
+                if AXIsProcessTrusted() {
+                    send("toast","已获得辅助功能权限，正在刷新…")
+                    update(force:true)
+                } else if !NSWorkspace.shared.open(URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!) {
+                    send("toast","请手动打开「系统设置 → 隐私与安全性 → 辅助功能」。")
                 }
+                #endif
+            case "revealApp":
+                #if !CHECK
+                guard sidebarOn else {return}
+                NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL])
                 #endif
             case "launchClient":openReal()
             case "open":openReal(focusOnly:true)

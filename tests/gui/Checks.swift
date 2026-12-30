@@ -43,6 +43,26 @@ extension Controller {
                     if($('taskTitle').textContent.includes('PRIVACY4821')) throw Error('title leak');
                     act('new');act('settings');
                     if(!$('syncCheck').checked)throw Error('switch');
+                    $('syncCheck').click();$('syncCheck').click();
+                    return true
+                    """)
+                await delay(0.35)
+                try await snap(web,"permission")
+                _=try await js("""
+                    if($('permissionHelp').hidden||$('accessSettings').hidden||recentRows.length)throw Error('permission UI');
+                    const old=$('recents').firstElementChild;
+                    receive('recent',{mode:'desktop',permission:false,live:[]});
+                    if(old!==$('recents').firstElementChild)throw Error('poll replaced focus target');
+                    const btn=$('refreshTasks'),r=btn.getBoundingClientRect();
+                    document.elementFromPoint(r.x+r.width/2,r.y+r.height/2).click();
+                    if(!btn.disabled||!$('recentStatus').textContent.includes('检查'))throw Error('refresh did not start');
+                    return true
+                    """)
+                await delay(0.35)
+                _=try await js("""
+                    if($('refreshTasks').disabled||$('toast').hidden||!$('toast').textContent.includes('未获得'))throw Error('silent permission failure');
+                    receive('recent',{mode:'desktop',permission:true,live:['测试任务']});
+                    if(!$('permissionHelp').hidden||!$('accessSettings').hidden||recentRows.length!==1)throw Error('permission recovery');
                     $('connectMode').value='safari';$('connectMode').dispatchEvent(new Event('change'));
                     if(S.mode!=='safari'||recentRows.length)throw Error('mode');
                     $('syncCheck').click();if(S.sync)throw Error('disconnect');
